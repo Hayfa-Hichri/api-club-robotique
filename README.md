@@ -68,16 +68,17 @@ Toutes les adresses sont préfixées par `/api`. La colonne « Jeton » indique 
 |---|---|---|---|
 | POST | `/api/login` | non | Connexion, réponse `201` avec un jeton ; `422` si les identifiants sont invalides. |
 | POST | `/api/logout` | oui | Révoque le jeton utilisé, réponse `204`. |
-| GET | `/api/ateliers` | non | Liste paginée des ateliers, avec `?niveau=<slug>` et `?per_page=` (1 à 50). |
+| GET | `/api/ateliers` | non | Liste paginée des ateliers, avec `?niveau=<slug>`, `?competence=<slug>` et `?per_page=` (1 à 50). |
 | GET | `/api/ateliers/{atelier}` | non | Détail d'un atelier, `404` s'il est inconnu. |
 | POST | `/api/ateliers` | oui | Créer un atelier pour l'utilisateur connecté, réponse `201`. |
 | PUT/PATCH | `/api/ateliers/{atelier}` | oui | Modifier un atelier, réservé à son propriétaire, réponse `200`. |
 | DELETE | `/api/ateliers/{atelier}` | oui | Supprimer un atelier, réservé à son propriétaire, réponse `204`. |
 | GET | `/api/niveaux` | non | Niveaux avec le nombre d'ateliers (`ateliers_count`). |
 | GET | `/api/niveaux/{niveau}` | non | Détail d'un niveau, `404` s'il est inconnu. |
+| GET | `/api/competences` | non | Liste des compétences triées par nom, avec le nombre d'ateliers (`ateliers_count`). |
 | GET | `/api/user` | oui | Compte associé au jeton. |
 
-Les réponses de liste sont des collections JSON avec `data`, `links` et `meta` (pagination). Les relations sont chargées avec `with()` et `withCount()` : aucune erreur de chargement paresseux sur les listes.
+Les réponses de liste sont des collections JSON avec `data`, `links` et `meta` (pagination). Les relations sont chargées avec `with()` et `withCount()` : aucune erreur de chargement paresseux sur les listes. Les filtres sont isolés dans deux scopes du modèle `Atelier` (`filtreNiveau` et `filtreCompetence`), ce qui garde le contrôleur lisible.
 
 ## Authentification par jeton
 
@@ -120,7 +121,7 @@ Les erreurs sont renvoyées en JSON dès que la requête envoie `Accept: applica
 | `401` | Jeton absent, invalide ou révoqué sur une route protégée. |
 | `403` | Jeton valide, mais atelier d'un autre utilisateur : la Policy refuse avant la validation. |
 | `404` | Atelier ou niveau inconnu. |
-| `422` | Validation échouée (champ manquant, description trop courte, durée inférieure à 15 minutes, `niveau_id` inconnu...) ou slug inconnu dans `?niveau=`. |
+| `422` | Validation échouée (champ manquant, description trop courte, durée inférieure à 15 minutes, `niveau_id` inconnu...) ou slug inconnu dans `?niveau=` / `?competence=`. |
 
 ## Exemple curl.exe
 
@@ -149,7 +150,7 @@ C'est l'utilisateur qui propose un atelier : il en est responsable, il choisit s
 
 ### À quel besoin réel d'un utilisateur de l'API répond le filtre ?
 
-Un visiteur du club veut savoir quels ateliers sont accessibles à son niveau, par exemple « quels ateliers puis-je suivre en tant que débutant ? ». Sans filtre, il devrait parcourir toutes les pages de la liste. Avec `?niveau=debutant`, l'API ne renvoie que les ateliers de ce niveau, et le slug est comparé exactement : la même URL donne le même résultat sur SQLite et sur un autre SGBD. Le filtre est validé dans `IndexAtelierRequest` : un slug inconnu renvoie `422` avec un message en français plutôt qu'une liste vide trompeuse.
+Un visiteur du club veut savoir quels ateliers sont accessibles à son niveau, par exemple « quels ateliers puis-je suivre en tant que débutant ? ». Sans filtre, il devrait parcourir toutes les pages de la liste. Avec `?niveau=debutant`, l'API ne renvoie que les ateliers de ce niveau, et le slug est comparé exactement : la même URL donne le même résultat sur SQLite et sur un autre SGBD. Le second filtre `?competence=capteurs` répond à la même logique pour les étiquettes : il s'appuie sur `whereHas` car la relation est N:N. Les deux filtres sont validés dans `IndexAtelierRequest` : un slug inconnu renvoie `422` avec un message en français plutôt qu'une liste vide trompeuse.
 
 ### Quelle requête produirait un problème N+1 sans with(), et comment l'avez-vous évité ?
 
