@@ -145,6 +145,18 @@ it('creates a workshop with its competences for the token owner', function () {
     ]);
 });
 
+it('forbids deleting the workshop of another user', function () {
+    $owner = User::factory()->create();
+    $atelier = Atelier::factory()->create(['user_id' => $owner->id]);
+
+    Sanctum::actingAs(User::factory()->create());
+
+    $this->deleteJson('/api/ateliers/'.$atelier->id)
+        ->assertForbidden();
+
+    $this->assertDatabaseHas('ateliers', ['id' => $atelier->id]);
+});
+
 it('lets the owner delete their own workshop', function () {
     $owner = User::factory()->create();
     $atelier = Atelier::factory()->create(['user_id' => $owner->id]);
