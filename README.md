@@ -80,6 +80,16 @@ Toutes les adresses sont préfixées par `/api`. La colonne « Jeton » indique 
 
 Les réponses de liste sont des collections JSON avec `data`, `links` et `meta` (pagination). Les relations sont chargées avec `with()` et `withCount()` : aucune erreur de chargement paresseux sur les listes. Les filtres sont isolés dans deux scopes du modèle `Atelier` (`filtreNiveau` et `filtreCompetence`), ce qui garde le contrôleur lisible.
 
+## Tests
+
+Le projet compte 21 tests Pest, exécutés sur SQLite en mémoire avec les migrations rejouées à chaque test :
+
+```bash
+php artisan test
+```
+
+Ils couvrent la structure JSON et la pagination, les filtres `?niveau=` et `?competence=`, les réponses `401`, `403`, `404` et `422`, la création avec synchronisation des compétences, la suppression par le propriétaire, le cycle connexion → jeton → déconnexion, et un parcours complet création → modification → suppression.
+
 ## Authentification par jeton
 
 La connexion accepte un corps JSON `email` / `password` :
