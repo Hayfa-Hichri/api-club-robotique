@@ -25,7 +25,8 @@ class AtelierController extends Controller
         $perPage = (int) ($request->validated('per_page') ?? 10);
 
         $ateliers = Atelier::with('user', 'niveau', 'competences')
-            ->when($request->validated('niveau'), fn (Builder $query, string $slug) => $query->whereRelation('niveau', 'slug', $slug))
+            ->when($request->validated('niveau'), fn (Builder $query, string $slug) => $query->filtreNiveau($slug))
+            ->when($request->validated('competence'), fn (Builder $query, string $slug) => $query->filtreCompetence($slug))
             ->orderByDesc('date_atelier')
             ->orderByDesc('id')
             ->paginate($perPage)

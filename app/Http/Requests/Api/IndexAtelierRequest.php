@@ -25,6 +25,7 @@ class IndexAtelierRequest extends FormRequest
         return [
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
             'niveau' => ['nullable', 'string', 'exists:niveaux,slug'],
+            'competence' => ['nullable', 'string', 'exists:competences,slug'],
         ];
     }
 
@@ -40,6 +41,7 @@ class IndexAtelierRequest extends FormRequest
             'per_page.min' => 'Le nombre d\'ateliers par page doit être d\'au moins 1.',
             'per_page.max' => 'Le nombre d\'ateliers par page ne peut pas dépasser 50.',
             'niveau.exists' => 'Le niveau sélectionné est invalide.',
+            'competence.exists' => 'La compétence sélectionnée est invalide.',
         ];
     }
 }

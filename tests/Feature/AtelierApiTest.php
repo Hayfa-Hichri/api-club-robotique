@@ -65,6 +65,36 @@ it('filters the workshops by level slug', function () {
         ->assertJsonPath('data.0.niveau.slug', 'debutant');
 });
 
+it('filters the workshops by competence slug', function () {
+    $capteurs = Competence::factory()->create(['slug' => 'capteurs']);
+    $impression = Competence::factory()->create(['slug' => 'impression-3d']);
+
+    Atelier::factory()->create()->competences()->attach($capteurs);
+    Atelier::factory()->create()->competences()->attach($impression);
+
+    $this->getJson('/api/ateliers?competence=capteurs')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.competences.0.slug', 'capteurs');
+});
+
+it('rejects an unknown competence slug', function () {
+    $this->getJson('/api/ateliers?competence=inconnue')
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.competence.0', 'La compétence sélectionnée est invalide.');
+});
+
+it('returns 404 for an unknown workshop', function () {
+    $this->getJson('/api/ateliers/99999')
+        ->assertNotFound();
+});
+
+it('rejects a per_page value above the limit', function () {
+    $this->getJson('/api/ateliers?per_page=100')
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.per_page.0', 'Le nombre d\'ateliers par page ne peut pas dépasser 50.');
+});
+
 it('refuses to create a workshop without a token', function () {
     $this->postJson('/api/ateliers', atelierPayload())
         ->assertUnauthorized();

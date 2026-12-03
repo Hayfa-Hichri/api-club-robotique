@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -45,5 +46,15 @@ class Atelier extends Model
     public function competences(): BelongsToMany
     {
         return $this->belongsToMany(Competence::class)->withTimestamps();
+    }
+
+    public function scopeFiltreNiveau(Builder $query, string $slug): Builder
+    {
+        return $query->whereRelation('niveau', 'slug', $slug);
+    }
+
+    public function scopeFiltreCompetence(Builder $query, string $slug): Builder
+    {
+        return $query->whereHas('competences', fn (Builder $competences) => $competences->where('slug', $slug));
     }
 }
