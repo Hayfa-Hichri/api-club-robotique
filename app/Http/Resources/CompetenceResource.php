@@ -18,6 +18,7 @@ class CompetenceResource extends JsonResource
             'id' => $this->id,
             'nom' => $this->nom,
             'slug' => $this->slug,
+            'ateliers_count' => $this->whenCounted('ateliers'),
         ];
     }
 }
