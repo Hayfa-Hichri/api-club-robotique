@@ -1,0 +1,313 @@
+{
+	"info": {
+		"name": "API Club de robotique",
+		"description": "Collection de l'API api-club-robotique : ateliers, niveaux, compétences, jetons Sanctum.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000"
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Connexion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const data = pm.response.json();",
+							"if (data.token) {",
+							"    pm.collectionVariables.set('token', data.token);",
+							"}"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"yassine@example.com\",\n  \"password\": \"password\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Liste des ateliers",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers?per_page=5",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers"
+					],
+					"query": [
+						{
+							"key": "per_page",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Filtrer par niveau",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers?niveau=debutant",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers"
+					],
+					"query": [
+						{
+							"key": "niveau",
+							"value": "debutant"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Détail d'un atelier",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Créer un atelier",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"titre\": \"Atelier capteurs\",\n  \"description\": \"Un atelier pour brancher et calibrer les capteurs du robot.\",\n  \"date_atelier\": \"2026-12-20\",\n  \"duree_minutes\": 120,\n  \"places_max\": 10,\n  \"est_ouvert\": true,\n  \"niveau_id\": 1,\n  \"competences\": [1, 2]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/ateliers",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Modifier un atelier",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"titre\": \"Atelier capteurs (reporté)\",\n  \"description\": \"Un atelier pour brancher et calibrer les capteurs du robot.\",\n  \"date_atelier\": \"2026-12-21\",\n  \"duree_minutes\": 90,\n  \"places_max\": 8,\n  \"est_ouvert\": false,\n  \"niveau_id\": 2,\n  \"competences\": [3]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/ateliers/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Supprimer un atelier",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Liste des niveaux",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/niveaux",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"niveaux"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Détail d'un niveau",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/niveaux/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"niveaux",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Déconnexion",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
