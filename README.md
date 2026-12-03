@@ -90,6 +90,22 @@ php artisan test
 
 Ils couvrent la structure JSON et la pagination, les filtres `?niveau=` et `?competence=`, les réponses `401`, `403`, `404` et `422`, la création avec synchronisation des compétences, la suppression par le propriétaire, le cycle connexion → jeton → déconnexion, et un parcours complet création → modification → suppression.
 
+## Auto-vérification
+
+Avant de rendre le projet, trois commandes suffisent :
+
+```bash
+php artisan migrate:fresh --seed
+php artisan test
+php artisan route:list --path=api
+```
+
+- `migrate:fresh --seed` doit créer 2 utilisateurs, 3 niveaux, 5 compétences et 20 ateliers ;
+- `php artisan test` doit afficher 22 tests réussis ;
+- `route:list --path=api` doit lister 11 routes.
+
+Il reste à vérifier dans le navigateur que le dépôt GitHub est public et que le tag `v1.0` pointe sur le dernier commit.
+
 ## Authentification par jeton
 
 La connexion accepte un corps JSON `email` / `password` :
