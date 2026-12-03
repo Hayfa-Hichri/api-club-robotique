@@ -129,6 +129,35 @@
 			"response": []
 		},
 		{
+			"name": "Filtrer par compétence",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers?competence=capteurs",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers"
+					],
+					"query": [
+						{
+							"key": "competence",
+							"value": "capteurs"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Détail d'un atelier",
 			"request": {
 				"method": "GET",
@@ -281,6 +310,29 @@
 						"api",
 						"niveaux",
 						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Liste des compétences",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/competences",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"competences"
 					]
 				}
 			},
