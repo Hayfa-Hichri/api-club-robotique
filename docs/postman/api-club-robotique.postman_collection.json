@@ -33,6 +33,7 @@
 					"script": {
 						"type": "text/javascript",
 						"exec": [
+							"pm.test(\"statut 201\", function () { pm.response.to.have.status(201); });",
 							"const data = pm.response.json();",
 							"if (data.token) {",
 							"    pm.collectionVariables.set('token', data.token);",
@@ -79,6 +80,7 @@
 					"script": {
 						"type": "text/javascript",
 						"exec": [
+							"pm.test(\"statut 201\", function () { pm.response.to.have.status(201); });",
 							"const data = pm.response.json();",
 							"if (data.token) {",
 							"    pm.collectionVariables.set('token', data.token);",
@@ -143,7 +145,19 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"data est une liste\", function () { pm.expect(pm.response.json().data).to.be.an('array'); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Filtrer par niveau",
@@ -172,7 +186,23 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"tous les ateliers sont du niveau debutant\", function () {",
+							"    pm.response.json().data.forEach(function (atelier) {",
+							"        pm.expect(atelier.niveau.slug).to.eql('debutant');",
+							"    });",
+							"});"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Filtrer par compétence",
@@ -201,7 +231,23 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"chaque atelier porte la competence capteurs\", function () {",
+							"    pm.response.json().data.forEach(function (atelier) {",
+							"        pm.expect(atelier.competences.map(function (c) { return c.slug; })).to.include('capteurs');",
+							"    });",
+							"});"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Détail d'un atelier",
@@ -225,7 +271,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Créer un atelier",
@@ -256,7 +313,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 201\", function () { pm.response.to.have.status(201); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Modifier un atelier",
@@ -288,7 +356,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Supprimer un atelier",
@@ -312,7 +391,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 204\", function () { pm.response.to.have.status(204); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Liste des niveaux",
@@ -335,7 +425,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Détail d'un niveau",
@@ -359,7 +460,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Liste des compétences",
@@ -382,7 +494,19 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"ateliers_count est present\", function () { pm.expect(pm.response.json().data[0]).to.have.property('ateliers_count'); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Détail d'une compétence",
@@ -407,7 +531,18 @@
 				},
 				"description": "Bonus 2 : détail d'une étiquette avec son nombre d'ateliers, 404 si elle est inconnue."
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 200\", function () { pm.response.to.have.status(200); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Déconnexion",
@@ -430,7 +565,18 @@
 					]
 				}
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 204\", function () { pm.response.to.have.status(204); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Erreur 401 — atelier créé sans jeton",
@@ -465,7 +611,18 @@
 				},
 				"description": "Le jeton est volontairement retiré : la réponse attendue est 401."
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 401\", function () { pm.response.to.have.status(401); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Erreur 403 — atelier d'un autre propriétaire",
@@ -490,7 +647,18 @@
 				},
 				"description": "Connecte-toi d'abord avec la requête Connexion (yassine), puis choisis dans la Liste des ateliers un identifiant dont l'auteur est Ines Ben Ali : la réponse attendue est 403."
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 403\", function () { pm.response.to.have.status(403); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Erreur 404 — atelier inconnu",
@@ -515,7 +683,18 @@
 				},
 				"description": "Identifiant inexistant : la réponse attendue est 404."
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 404\", function () { pm.response.to.have.status(404); });"
+						]
+					}
+				}
+			]
 		},
 		{
 			"name": "Erreur 422 — titre vide",
@@ -547,7 +726,21 @@
 				},
 				"description": "Titre vide : la réponse attendue est 422 avec le message « Le champ titre est obligatoire. »"
 			},
-			"response": []
+			"response": [],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"statut 422\", function () { pm.response.to.have.status(422); });",
+							"pm.test(\"message en francais sur le titre\", function () {",
+							"    pm.expect(pm.response.json().errors.titre[0]).to.eql('Le champ titre est obligatoire.');",
+							"});"
+						]
+					}
+				}
+			]
 		}
 	]
 }

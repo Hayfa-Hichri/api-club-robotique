@@ -180,6 +180,8 @@ La collection est exportée dans `docs/postman/api-club-robotique.postman_collec
 
 La requête « Connexion » enregistre le jeton renvoyé par l'API dans `{{token}}` ; les autres requêtes héritent de l'authentification Bearer de la collection. Lancer d'abord « Connexion », puis les autres requêtes dans l'ordre. La collection contient 18 requêtes, dont « Inscription », « Détail d'une compétence » et quatre requêtes d'erreur (« Erreur 401 », « Erreur 403 », « Erreur 404 », « Erreur 422 ») qui documentent les codes attendus.
 
+Chaque requête embarque un script de test qui vérifie son code HTTP (`200`, `201`, `204`, `401`, `403`, `404`, `422`) et, pour les filtres, le contenu renvoyé : l'onglet « Test Results » de Postman doit être entièrement vert. Ces assertions remplacent une relecture manuelle des codes.
+
 ## Choix d'architecture
 
 ### Pourquoi la ressource principale appartient-elle à l'utilisateur, et que protège la Policy ?
