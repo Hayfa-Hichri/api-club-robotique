@@ -94,7 +94,7 @@ Les trois bonus facultatifs de l'étape 15 sont couverts :
 
 ## Tests
 
-Le projet compte 32 tests Pest, exécutés sur SQLite en mémoire avec les migrations rejouées à chaque test :
+Le projet compte 34 tests Pest, exécutés sur SQLite en mémoire avec les migrations rejouées à chaque test :
 
 ```bash
 php artisan test
@@ -113,7 +113,7 @@ php artisan route:list --path=api
 ```
 
 - `migrate:fresh --seed` doit créer 2 utilisateurs, 3 niveaux, 5 compétences et 20 ateliers ;
-- `php artisan test` doit afficher 32 tests réussis ;
+- `php artisan test` doit afficher 34 tests réussis ;
 - `route:list --path=api` doit lister 13 routes.
 
 Il reste à vérifier dans le navigateur que le dépôt GitHub est public et que le tag `v1.0` pointe sur le dernier commit.

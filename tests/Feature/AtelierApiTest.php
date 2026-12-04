@@ -89,6 +89,31 @@ it('returns 404 for an unknown workshop', function () {
         ->assertNotFound();
 });
 
+it('shows a workshop with its author, level and competences', function () {
+    $owner = User::factory()->create(['name' => 'Yassine Trabelsi']);
+    $niveau = Niveau::factory()->create(['slug' => 'debutant']);
+    $competence = Competence::factory()->create(['slug' => 'capteurs']);
+
+    $atelier = Atelier::factory()->create([
+        'user_id' => $owner->id,
+        'niveau_id' => $niveau->id,
+    ]);
+    $atelier->competences()->attach($competence);
+
+    $this->getJson('/api/ateliers/'.$atelier->id)
+        ->assertOk()
+        ->assertJsonPath('data.titre', $atelier->titre)
+        ->assertJsonPath('data.auteur', 'Yassine Trabelsi')
+        ->assertJsonPath('data.niveau.slug', 'debutant')
+        ->assertJsonPath('data.competences.0.slug', 'capteurs');
+});
+
+it('rejects a per_page value below one', function () {
+    $this->getJson('/api/ateliers?per_page=0')
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.per_page.0', 'Le nombre d\'ateliers par page doit être d\'au moins 1.');
+});
+
 it('rejects a per_page value above the limit', function () {
     $this->getJson('/api/ateliers?per_page=100')
         ->assertUnprocessable()
