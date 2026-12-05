@@ -145,6 +145,34 @@ it('forbids updating the workshop of another user before any validation', functi
         ->assertForbidden();
 });
 
+it('lets the owner update their own workshop', function () {
+    $owner = User::factory()->create();
+    $atelier = Atelier::factory()->create(['user_id' => $owner->id]);
+    $competence = Competence::factory()->create(['slug' => 'impression-3d']);
+    $payload = atelierPayload([
+        'titre' => 'Atelier impression 3D',
+        'competences' => [$competence->id],
+    ]);
+
+    Sanctum::actingAs($owner);
+
+    $this->putJson('/api/ateliers/'.$atelier->id, $payload)
+        ->assertOk()
+        ->assertJsonPath('data.titre', 'Atelier impression 3D')
+        ->assertJsonCount(1, 'data.competences')
+        ->assertJsonPath('data.competences.0.slug', 'impression-3d');
+
+    $this->assertDatabaseHas('ateliers', [
+        'id' => $atelier->id,
+        'titre' => 'Atelier impression 3D',
+    ]);
+
+    $this->assertDatabaseHas('atelier_competence', [
+        'atelier_id' => $atelier->id,
+        'competence_id' => $competence->id,
+    ]);
+});
+
 it('rejects an invalid workshop with French messages', function () {
     Sanctum::actingAs(User::factory()->create());
 
