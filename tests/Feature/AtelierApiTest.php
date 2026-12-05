@@ -102,6 +102,14 @@ it('refuses to create a workshop without a token', function () {
     $this->assertDatabaseCount('ateliers', 0);
 });
 
+it('answers 401 without redirecting when the client does not ask for JSON', function () {
+    $this->get('/api/user')->assertUnauthorized();
+
+    $this->post('/api/ateliers', atelierPayload())->assertUnauthorized();
+
+    $this->assertDatabaseCount('ateliers', 0);
+});
+
 it('forbids updating the workshop of another user before any validation', function () {
     $owner = User::factory()->create();
     $atelier = Atelier::factory()->create(['user_id' => $owner->id]);

@@ -20,4 +20,12 @@ class CompetenceController extends Controller
 
         return CompetenceResource::collection($competences);
     }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Competence $competence): CompetenceResource
+    {
+        return new CompetenceResource($competence->loadCount('ateliers'));
+    }
 }

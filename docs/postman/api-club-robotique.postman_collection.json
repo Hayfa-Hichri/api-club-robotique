@@ -17,7 +17,7 @@
 	"variable": [
 		{
 			"key": "base_url",
-			"value": "http://localhost:8000"
+			"value": "http://localhost:8010"
 		},
 		{
 			"key": "token",
@@ -25,6 +25,52 @@
 		}
 	],
 	"item": [
+		{
+			"name": "Inscription",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"const data = pm.response.json();",
+							"if (data.token) {",
+							"    pm.collectionVariables.set('token', data.token);",
+							"}"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Nouvelle Membre\",\n  \"email\": \"membre@example.com\",\n  \"password\": \"motdepasse\",\n  \"password_confirmation\": \"motdepasse\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/register",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"register"
+					]
+				},
+				"description": "Bonus 1 : crée un utilisateur et renvoie un jeton (201). Un e-mail déjà utilisé renvoie 422."
+			},
+			"response": []
+		},
 		{
 			"name": "Connexion",
 			"event": [
@@ -339,6 +385,31 @@
 			"response": []
 		},
 		{
+			"name": "Détail d'une compétence",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/competences/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"competences",
+						"1"
+					]
+				},
+				"description": "Bonus 2 : détail d'une étiquette avec son nombre d'ateliers, 404 si elle est inconnue."
+			},
+			"response": []
+		},
+		{
 			"name": "Déconnexion",
 			"request": {
 				"method": "POST",
@@ -358,6 +429,123 @@
 						"logout"
 					]
 				}
+			},
+			"response": []
+		},
+		{
+			"name": "Erreur 401 — atelier créé sans jeton",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"auth": {
+					"type": "noauth"
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"titre\": \"Essai\",\n  \"description\": \"Cette requête doit être refusée car aucun jeton n'est envoyé.\",\n  \"date_atelier\": \"2026-12-20\",\n  \"duree_minutes\": 120,\n  \"places_max\": 10,\n  \"est_ouvert\": true,\n  \"niveau_id\": 1,\n  \"competences\": [\n    1\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/ateliers",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers"
+					]
+				},
+				"description": "Le jeton est volontairement retiré : la réponse attendue est 401."
+			},
+			"response": []
+		},
+		{
+			"name": "Erreur 403 — atelier d'un autre propriétaire",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers/2",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers",
+						"2"
+					]
+				},
+				"description": "Connecte-toi d'abord avec la requête Connexion (yassine), puis choisis dans la Liste des ateliers un identifiant dont l'auteur est Ines Ben Ali : la réponse attendue est 403."
+			},
+			"response": []
+		},
+		{
+			"name": "Erreur 404 — atelier inconnu",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/ateliers/99999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers",
+						"99999"
+					]
+				},
+				"description": "Identifiant inexistant : la réponse attendue est 404."
+			},
+			"response": []
+		},
+		{
+			"name": "Erreur 422 — titre vide",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"titre\": \"\",\n  \"description\": \"Un atelier pour brancher et calibrer les capteurs du robot.\",\n  \"date_atelier\": \"2026-12-20\",\n  \"duree_minutes\": 120,\n  \"places_max\": 10,\n  \"est_ouvert\": true,\n  \"niveau_id\": 1,\n  \"competences\": [\n    1\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/ateliers",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ateliers"
+					]
+				},
+				"description": "Titre vide : la réponse attendue est 422 avec le message « Le champ titre est obligatoire. »"
 			},
 			"response": []
 		}
